@@ -1,0 +1,77 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace PersonRegistration.API.Models
+{
+    public class PersonV1
+    {
+        [Key]
+        public int Id { get; set; }
+
+        [Required(ErrorMessage = "Nome é obrigatório")]
+        [StringLength(100, ErrorMessage = "Nome deve ter no máximo 100 caracteres")]
+        public string Nome { get; set; } = string.Empty;
+
+        [StringLength(10, ErrorMessage = "Sexo deve ter no máximo 10 caracteres")]
+        public string? Sexo { get; set; }
+
+        [EmailAddress(ErrorMessage = "E-mail deve ter um formato válido")]
+        [StringLength(100, ErrorMessage = "E-mail deve ter no máximo 100 caracteres")]
+        public string? Email { get; set; }
+
+        [Required(ErrorMessage = "Data de nascimento é obrigatória")]
+        public DateTime DataNascimento { get; set; }
+
+        [StringLength(50, ErrorMessage = "Naturalidade deve ter no máximo 50 caracteres")]
+        public string? Naturalidade { get; set; }
+
+        [StringLength(50, ErrorMessage = "Nacionalidade deve ter no máximo 50 caracteres")]
+        public string? Nacionalidade { get; set; }
+
+        [Required(ErrorMessage = "CPF é obrigatório")]
+        [StringLength(11, MinimumLength = 11, ErrorMessage = "CPF deve ter exatamente 11 dígitos")]
+        public string CPF { get; set; } = string.Empty;
+
+        public DateTime DataCadastro { get; set; } = DateTime.UtcNow;
+        public DateTime DataAtualizacao { get; set; } = DateTime.UtcNow;
+    }
+
+    public class PersonV2
+    {
+        [Key]
+        public int Id { get; set; }
+
+        [Required(ErrorMessage = "Nome é obrigatório")]
+        [StringLength(100, ErrorMessage = "Nome deve ter no máximo 100 caracteres")]
+        public string Nome { get; set; } = string.Empty;
+
+        [StringLength(10, ErrorMessage = "Sexo deve ter no máximo 10 caracteres")]
+        public string? Sexo { get; set; }
+
+        [EmailAddress(ErrorMessage = "E-mail deve ter um formato válido")]
+        [StringLength(100, ErrorMessage = "E-mail deve ter no máximo 100 caracteres")]
+        public string? Email { get; set; }
+
+        [Required(ErrorMessage = "Data de nascimento é obrigatória")]
+        public DateTime DataNascimento { get; set; }
+
+        [StringLength(50, ErrorMessage = "Naturalidade deve ter no máximo 50 caracteres")]
+        public string? Naturalidade { get; set; }
+
+        [StringLength(50, ErrorMessage = "Nacionalidade deve ter no máximo 50 caracteres")]
+        public string? Nacionalidade { get; set; }
+
+        [Required(ErrorMessage = "CPF é obrigatório")]
+        [StringLength(11, MinimumLength = 11, ErrorMessage = "CPF deve ter exatamente 11 dígitos")]
+        public string CPF { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Endereço é obrigatório na versão 2")]
+        [StringLength(200, ErrorMessage = "Endereço deve ter no máximo 200 caracteres")]
+        public string Endereco { get; set; } = string.Empty;
+
+        public DateTime DataCadastro { get; set; } = DateTime.UtcNow;
+        public DateTime DataAtualizacao { get; set; } = DateTime.UtcNow;
+    }
+}
+
+
+
